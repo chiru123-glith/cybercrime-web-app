@@ -1,0 +1,265 @@
+:root, [data-bs-theme="light"], [data-bs-theme="dark"] {
+  --primary-glow: rgba(59, 130, 246, 0.4);
+  --secondary-glow: rgba(0, 114, 255, 0.4);
+  --cyber-bg: #2E1F47;
+  --cyber-navbar: rgba(46, 31, 71, 0.9);
+  --cyber-card-bg: rgba(30, 20, 50, 0.85);
+  --cyber-border: rgba(255, 255, 255, 0.1);
+  --primary-btn: #3B82F6;
+  --danger-accent: #FF4D4F;
+  --text-main: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Roboto, sans-serif;
+  background-color: var(--cyber-bg) !important;
+  color: var(--text-main) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Reset #root to allow Bootstrap grid to take full width and behave normally */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cyber-themed Glass Navbar */
+.glass-nav {
+  background: var(--cyber-navbar) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cyber-border);
+  transition: all 0.3s ease;
+}
+
+.glass-nav .nav-link {
+  transition: color 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.glass-nav .nav-link:hover {
+  color: #00d2ff !important;
+}
+
+/* Cyber Text Gradient */
+.gradient-text {
+  background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Custom Header Transition */
+.custom-header-transition {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-visible {
+  transform: translateY(0);
+}
+
+.header-hidden {
+  transform: translateY(-100%);
+}
+
+/* Button Hover State */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* 💠 3D PERSPECTIVE CLASSES */
+.perspective-container {
+  perspective: 1000px;
+}
+
+.card-3d {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 💠 ANIMATED BACKGROUND */
+.animated-bg {
+  background: linear-gradient(-45deg, #050a15, #0a192f, #1a2a4a, #050a15);
+  background-size: 400% 400%;
+  animation: gradient-anim 15s ease infinite;
+}
+
+@keyframes gradient-anim {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💠 FLOATING ANIMATION */
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 💠 GLOW EFFECTS */
+.glow-on-hover:hover {
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* 💠 SCROLL PROGRESS */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+  z-index: 2000;
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+/* 💠 CYBER GRID BACKGROUND */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+}
+
+/* 💠 NEON TEXT */
+.neon-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* 💠 SECTION DIVIDER */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyber-border), transparent);
+  margin: 40px 0;
+}
+
+/* Cyber Glitch Effect */
+.glitch-text {
+  display: inline-block;
+  animation: glitch-anim 3s infinite;
+}
+
+@keyframes glitch-anim {
+  0%, 14%, 100% { transform: translate(0); text-shadow: none; }
+  15% { transform: translate(-2px, 1px); text-shadow: 2px 0 #00d2ff, -2px 0 #ff003c; }
+  16% { transform: translate(2px, -1px); text-shadow: -2px 0 #00d2ff, 2px 0 #ff003c; }
+  17%, 49% { transform: translate(0); text-shadow: none; }
+  50% { transform: translate(2px, 1px); text-shadow: -1px 0 #00d2ff, -1px 0 #ff003c; }
+  51%, 89% { transform: translate(0); text-shadow: none; }
+  90% { transform: translate(-1px, -1px); text-shadow: 1px 0 #00d2ff, 1px 0 #ff003c; }
+  91% { transform: translate(0); text-shadow: none; }
+}
+
+/* Resource Card Hover */
+.resource-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.resource-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.resource-card:hover .card-accent-line {
+  opacity: 1 !important;
+}
+
+/* ========================
+   📱 NAVBAR RESPONSIVE
+======================== */
+
+/* Mobile menu styling */
+@media (max-width: 1199px) {
+  .navbar-collapse.show,
+  .navbar-collapse.collapsing {
+    background: var(--cyber-navbar);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid var(--cyber-border);
+    border-top: none;
+    margin-top: 0.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .navbar-collapse .navbar-nav {
+    align-items: flex-start !important;
+    gap: 2px;
+  }
+
+  .navbar-collapse .nav-link {
+    padding: 10px 16px !important;
+    border-radius: 8px;
+    width: 100%;
+    border-bottom: none !important;
+  }
+
+  .navbar-collapse .nav-link:hover {
+    background: rgba(0, 212, 255, 0.08);
+  }
+
+  .navbar-collapse .d-flex.column-gap-3 {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cyber-border);
+  }
+}
+
+@media (max-width: 768px) {
+  .glass-nav {
+    padding: 6px 0 !important;
+  }
+
+  .navbar-brand img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .navbar-brand .fw-bold {
+    font-size: 1.1rem !important;
+  }
+
+  .resource-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand .fw-semibold {
+    display: none;
+  }
+
+  .resource-card {
+    margin-bottom: 8px;
+  }
+}
