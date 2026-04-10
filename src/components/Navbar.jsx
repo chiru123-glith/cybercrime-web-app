@@ -29,20 +29,14 @@ const Navbar = ({ theme, toggleTheme }) => {
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const scrolled = (winScroll / height) * 100;
         setScrollYProgress(scrolled);
-
-        if (window.scrollY > lastScrollY && window.scrollY > 100) {
-          setShowNavbar(false);
-          setMenuOpen(false);
-          setIsSearching(false);
-        } else {
-          setShowNavbar(true);
-        }
-        setLastScrollY(window.scrollY);
+        
+        // Permanent visibility for troubleshooting. Navbar will no longer hide.
+        setShowNavbar(true); 
       }
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   // Handle keyboard shortcuts
   useEffect(() => {
@@ -78,11 +72,11 @@ const Navbar = ({ theme, toggleTheme }) => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
-    { name: "Programs", path: "/programs" },
+    { name: "Services", path: "/services" },
     { name: "Gallery", path: "/gallery" },
-    { name: "IT Services", path: "/services" },
     { name: "Resources", path: "/resources" },
     { name: "Recruitment", path: "/recruitment" },
+    { name: "Report Crime", path: "/report" },
     { name: "Contact", path: "/contact" }
   ];
 
@@ -96,40 +90,25 @@ const Navbar = ({ theme, toggleTheme }) => {
   };
 
   return (
-    <header className={`fixed-top w-100 shadow-sm custom-header-transition ${showNavbar ? 'header-visible' : 'header-hidden'}`} style={{ zIndex: 1050 }}>
-      {/* 🌐 SYSTEM STATUS BAR (Desktop Only) */}
-      <div className="status-bar d-none d-xl-block">
-        <div className="container-fluid px-4 d-flex justify-content-between align-items-center">
-          <div className="d-flex align-items-center">
-            <span className="status-dot"></span>
-            <span className="text-uppercase fw-bold">System Status: <span className="text-white">Operational</span></span>
-            <span className="mx-3 text-secondary opacity-50">|</span>
-            <span className="text-uppercase">Security Level: <span className="text-white">Encrypted</span></span>
-          </div>
-          <div className="fw-medium text-white opacity-75">
-            {formatTime(time)}
-          </div>
-        </div>
-      </div>
-
+    <header className="fixed-top w-100 shadow-lg custom-header-transition" style={{ zIndex: 9999, background: 'var(--cyber-navbar)', backdropFilter: 'blur(20px)', borderBottom: '1px solid var(--cyber-border)' }}>
       <div className="scroll-progress" style={{ width: `${scrollYProgress}%` }}></div>
       
-      <nav className={`navbar navbar-expand-xl glass-nav py-2 ${theme === 'dark' ? 'navbar-dark' : 'navbar-light'} position-relative`}>
+      <nav className={`navbar navbar-expand-xl glass-nav py-2 ${theme === 'dark' ? 'navbar-dark' : 'navbar-light'} opacity-100`}>
         <div className="container-fluid px-2 px-sm-4">
           
           {/* 🏛️ LOGO AREA */}
-          <Link className="navbar-brand d-flex align-items-center me-auto me-xl-4" to="/">
+          <Link className="navbar-brand d-flex align-items-center me-0 me-xl-4" to="/">
             <motion.img
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
               src={logoImg}
               alt="CRCCF Logo"
-              className="me-2 h-9 sm:h-10 lg:h-12 w-auto shadow-sm p-1 bg-white rounded-circle"
-              style={{ height: '2.4rem', width: 'auto', objectFit: 'contain' }}
+              className="me-2 shadow-sm p-1 bg-white rounded-circle"
+              style={{ height: '2.5rem', width: 'auto', objectFit: 'contain' }}
             />
-            <div className="d-flex flex-column align-items-start lh-1 mt-1 branding-text">
-              <span className="fw-bold glitch-text" data-text="CRCCF" style={{ letterSpacing: '0.5px', fontSize: '1.2rem', color: 'inherit', position: 'relative' }}>CRCCF</span>
-              <span className="text-secondary fw-semibold mt-1 d-none d-md-block" style={{ fontSize: '0.55rem', letterSpacing: '0.5px' }}>CR CYBER CRIME FOUNDATION</span>
+            <div className="d-flex flex-column align-items-start lh-1 branding-text">
+              <span className="fw-bold glitch-text" data-text="CRCCF" style={{ letterSpacing: '0.5px', fontSize: '1.25rem', color: 'inherit', position: 'relative' }}>CRCCF</span>
+              <span className="text-secondary fw-semibold d-none d-md-block" style={{ fontSize: '0.6rem', letterSpacing: '0.5px' }}>CR CYBER CRIME FOUNDATION</span>
             </div>
           </Link>
 
@@ -165,8 +144,8 @@ const Navbar = ({ theme, toggleTheme }) => {
             )}
           </AnimatePresence>
 
-          {/* 📱 MOBILE ACTION GROUP (Visible icons on mobile) */}
-          <div className="mobile-action-group d-flex d-xl-none">
+          {/* 📱 MOBILE ACTION GROUP */}
+          <div className="mobile-action-group d-flex d-xl-none ms-auto me-2">
             <button onClick={() => setIsSearching(true)} className="btn btn-link p-2 text-secondary" title="Search">
               <FaSearch size={18} />
             </button>
@@ -177,12 +156,18 @@ const Navbar = ({ theme, toggleTheme }) => {
 
           {/* 🍔 CUSTOM TOGGLER */}
           <button 
-            className={`navbar-toggler border-0 shadow-none p-2 ms-1 ${menuOpen ? 'active' : ''}`} 
+            className={`navbar-toggler border-0 shadow-none p-2 ms-2 ${menuOpen ? 'active' : ''}`} 
             type="button" 
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
+            style={{ 
+              color: 'var(--text-main)',
+              background: 'rgba(255,255,255,0.1)',
+              borderRadius: '12px'
+            }}
           >
-            <div className="toggler-icon-custom">
+            <div className="toggler-icon-custom d-flex align-items-center gap-2">
+               <span className="small fw-bold d-none d-sm-inline" style={{ fontSize: '0.7rem' }}>MENU</span>
                <div className="burger-bars"><span></span><span></span><span></span></div>
             </div>
           </button>
@@ -196,18 +181,14 @@ const Navbar = ({ theme, toggleTheme }) => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.05 }}
-                    className="nav-item mx-xl-1" 
+                    className="nav-item mx-xl-2" 
                     key={link.name}
                   >
                     <Link 
-                      className={`nav-link ${isExactActive ? 'active' : ''}`} 
+                      className={`nav-link px-3 ${isExactActive ? 'active fw-bold text-primary' : 'text-secondary'}`} 
                       to={link.path}
                       onClick={() => setMenuOpen(false)}
-                      style={{ 
-                        fontSize: '0.95rem', 
-                        fontWeight: '600',
-                        color: isExactActive ? '#00d2ff' : 'inherit',
-                      }}
+                      style={{ fontSize: '0.95rem' }}
                     >
                       {link.name}
                     </Link>
@@ -218,44 +199,19 @@ const Navbar = ({ theme, toggleTheme }) => {
 
             {/* 🛠️ DESKTOP ACTION TOOLS */}
             <div className="d-none d-xl-flex align-items-center gap-3 ps-3 border-start border-secondary border-opacity-25 ms-3">
-              <motion.button whileHover={{ scale: 1.1, color: '#00d2ff' }} onClick={() => setIsSearching(true)} className="btn btn-link p-0 text-secondary" title="Search">
-                <FaSearch size={18} />
-              </motion.button>
-              
-              <motion.button whileHover={{ scale: 1.1 }} className="btn btn-link p-0 text-secondary" title="Notifications">
-                <FaRegBell size={20} />
-              </motion.button>
-
-              <motion.button whileHover={{ scale: 1.1, rotate: 180 }} onClick={toggleTheme} className="btn btn-link p-0 text-secondary" title="Toggle Theme">
+              <button onClick={toggleTheme} className="btn btn-link p-0 text-secondary" title="Toggle Theme">
                 {theme === 'dark' ? <FaSun size={20} /> : <FaMoon size={20} />}
-              </motion.button>
-
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                className="btn btn-outline-info rounded-pill px-3 py-1 fw-bold shadow-sm d-flex align-items-center gap-2" 
-                style={{ fontSize: '0.8rem' }}
-              >
-                <FaQuestionCircle /> Help
-              </motion.button>
-
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn btn-primary rounded-pill px-3 py-1 fw-bold shadow-sm d-flex align-items-center gap-2" 
-                style={{ fontSize: '0.8rem', backgroundColor: '#3a7bd5', border: 'none' }}
-              >
-                <FaUserPlus /> Join Us
-              </motion.button>
+              </button>
+              <Link to="/contact" className="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm" style={{ fontSize: '0.85rem', backgroundColor: '#3a7bd5', border: 'none' }}>
+                Join Us
+              </Link>
             </div>
 
             {/* 🛠️ MOBILE ONLY BUTTONS */}
             <div className="btn-group-mobile d-xl-none">
-              <button className="btn btn-outline-info rounded-pill d-flex align-items-center gap-2 py-3">
-                <FaQuestionCircle /> Support Center
-              </button>
-              <button className="btn btn-primary rounded-pill d-flex align-items-center gap-2 py-3" style={{ backgroundColor: '#3a7bd5' }}>
-                <FaUserPlus /> Registration Portal
-              </button>
+              <Link to="/contact" onClick={() => setMenuOpen(false)} className="btn btn-primary rounded-pill w-100 py-3 fw-bold" style={{ backgroundColor: '#3a7bd5', border: 'none' }}>
+                Connect Now
+              </Link>
             </div>
           </div>
         </div>

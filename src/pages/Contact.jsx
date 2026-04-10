@@ -202,6 +202,8 @@ const Contact = () => {
             title="CRCCF Headquarters"
             src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Bhubaneswar,India&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
             style={{ filter: 'grayscale(1) invert(0.9) contrast(1.2) opacity(0.8)' }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
 

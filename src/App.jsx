@@ -43,7 +43,7 @@ function App() {
     <>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      <main style={{ paddingTop: '110px', flexGrow: 1 }}>
+      <main style={{ paddingTop: '80px', flexGrow: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
