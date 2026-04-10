@@ -142,6 +142,10 @@ h2.section-heading {
     min-height: auto;
   }
 
+  main {
+    padding-top: 70px !important;
+  }
+
   .cyber-hero h1 {
     font-size: 2rem !important;
   }
@@ -161,6 +165,9 @@ h2.section-heading {
     left: auto;
     margin-top: 20px;
     width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
     justify-content: center;
   }
 
@@ -208,7 +215,24 @@ h2.section-heading {
   }
 
   .hover-card {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  .service-item-row {
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+
+  .service-item-row .glow-icon {
+    font-size: 22px !important;
+  }
+
+  .service-item-row h3 {
+    font-size: 1.2rem !important;
+  }
+
+  .service-item-row p {
+    font-size: 0.95rem !important;
   }
 
   h1.display-4, .display-4 {
@@ -224,6 +248,84 @@ h2.section-heading {
   }
 
   .footer .d-flex.gap-3 {
+    justify-content: center;
+  }
+}
+
+/* 🤖 CHATBOT RESPONSIVE OVERRIDES */
+@media (max-width: 576px) {
+  .chatbot-window {
+    width: 90vw !important;
+    right: 5vw !important;
+    bottom: 90px !important;
+    height: 70vh !important;
+    max-height: 550px !important;
+  }
+
+  .floating-bot-btn {
+    width: 55px !important;
+    height: 55px !important;
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+
+  .floating-bot-btn img {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  .navbar-collapse .btn-group-mobile button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px !important;
+  }
+
+  .branding-text .glitch-text {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-brand img {
+    height: 1.8rem !important;
+  }
+  
+  .branding-text .glitch-text {
+    font-size: 0.9rem !important;
+  }
+  
+  .mobile-action-group {
+    gap: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .chatbot-window {
+    width: 95vw !important;
+    right: 2.5vw !important;
+  }
+}
+
+/* 💠 REVIEW SECTION RESPONSIVE */
+@media (max-width: 768px) {
+  .ReviewSection .position-absolute.h-100 {
+    display: none !important;
+  }
+  
+  .ReviewSection .position-absolute.rounded-circle.bg-primary {
+    display: none !important;
+  }
+  
+  .ReviewSection .row {
+    justify-content: center !important;
+    text-align: center;
+  }
+  
+  .ReviewSection .col-md-5 {
+    width: 100% !important;
+  }
+
+  .ReviewSection .d-flex.align-items-center.gap-3 {
     justify-content: center;
   }
 }

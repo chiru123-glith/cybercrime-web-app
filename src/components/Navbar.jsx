@@ -97,26 +97,39 @@ const Navbar = ({ theme, toggleTheme }) => {
 
   return (
     <header className={`fixed-top w-100 shadow-sm custom-header-transition ${showNavbar ? 'header-visible' : 'header-hidden'}`} style={{ zIndex: 1050 }}>
+      {/* 🌐 SYSTEM STATUS BAR (Desktop Only) */}
+      <div className="status-bar d-none d-xl-block">
+        <div className="container-fluid px-4 d-flex justify-content-between align-items-center">
+          <div className="d-flex align-items-center">
+            <span className="status-dot"></span>
+            <span className="text-uppercase fw-bold">System Status: <span className="text-white">Operational</span></span>
+            <span className="mx-3 text-secondary opacity-50">|</span>
+            <span className="text-uppercase">Security Level: <span className="text-white">Encrypted</span></span>
+          </div>
+          <div className="fw-medium text-white opacity-75">
+            {formatTime(time)}
+          </div>
+        </div>
+      </div>
+
       <div className="scroll-progress" style={{ width: `${scrollYProgress}%` }}></div>
       
-
-
       <nav className={`navbar navbar-expand-xl glass-nav py-2 ${theme === 'dark' ? 'navbar-dark' : 'navbar-light'} position-relative`}>
-        <div className="container-fluid px-4">
+        <div className="container-fluid px-2 px-sm-4">
           
-          {/* LOGO AREA */}
-          <Link className="navbar-brand d-flex align-items-center me-4" to="/">
+          {/* 🏛️ LOGO AREA */}
+          <Link className="navbar-brand d-flex align-items-center me-auto me-xl-4" to="/">
             <motion.img
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
-              src="https://res.cloudinary.com/dstfxfxje/image/upload/v1766490115/office_logo-Photoroom_tzjoei.png"
+              src={logoImg}
               alt="CRCCF Logo"
               className="me-2 h-9 sm:h-10 lg:h-12 w-auto shadow-sm p-1 bg-white rounded-circle"
-              style={{ height: '2.5rem', width: 'auto', objectFit: 'contain' }}
+              style={{ height: '2.4rem', width: 'auto', objectFit: 'contain' }}
             />
-            <div className="d-flex flex-column align-items-start lh-1 mt-1">
-              <span className="fw-bold glitch-text" data-text="CRCCF" style={{ letterSpacing: '0.5px', fontSize: '1.3rem', color: 'inherit', position: 'relative' }}>CRCCF</span>
-              <span className="text-secondary fw-semibold mt-1" style={{ fontSize: '0.55rem', letterSpacing: '0.5px' }}>CR CYBER CRIME FOUNDATION</span>
+            <div className="d-flex flex-column align-items-start lh-1 mt-1 branding-text">
+              <span className="fw-bold glitch-text" data-text="CRCCF" style={{ letterSpacing: '0.5px', fontSize: '1.2rem', color: 'inherit', position: 'relative' }}>CRCCF</span>
+              <span className="text-secondary fw-semibold mt-1 d-none d-md-block" style={{ fontSize: '0.55rem', letterSpacing: '0.5px' }}>CR CYBER CRIME FOUNDATION</span>
             </div>
           </Link>
 
@@ -129,7 +142,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                 exit={{ opacity: 0, scaleY: 0 }}
                 transition={{ duration: 0.3, ease: "circOut" }}
                 className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center px-4"
-                style={{ background: 'var(--cyber-navbar)', backdropFilter: 'blur(30px)', zIndex: 10, transformOrigin: 'top' }}
+                style={{ background: 'var(--cyber-navbar)', backdropFilter: 'blur(40px)', zIndex: 1100, transformOrigin: 'top' }}
               >
                 <form onSubmit={handleSearchSubmit} className="d-flex align-items-center w-100 bg-dark bg-opacity-25 rounded-pill px-4 border border-primary border-opacity-25 shadow-lg">
                   <FaSearch className="text-primary me-3" size={20} />
@@ -137,7 +150,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                     ref={searchInputRef}
                     type="text" 
                     className="form-control bg-transparent border-0 text-white shadow-none py-3" 
-                    placeholder="Search database..." 
+                    placeholder="Search intelligence database..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     style={{ fontSize: '1.1rem' }}
@@ -150,24 +163,40 @@ const Navbar = ({ theme, toggleTheme }) => {
                 </form>
               </motion.div>
             )}
-          </AnimatePresence>          <button 
-            className="navbar-toggler border-0" 
+          </AnimatePresence>
+
+          {/* 📱 MOBILE ACTION GROUP (Visible icons on mobile) */}
+          <div className="mobile-action-group d-flex d-xl-none">
+            <button onClick={() => setIsSearching(true)} className="btn btn-link p-2 text-secondary" title="Search">
+              <FaSearch size={18} />
+            </button>
+            <button onClick={toggleTheme} className="btn btn-link p-2 text-secondary" title="Toggle Theme">
+              {theme === 'dark' ? <FaSun size={18} /> : <FaMoon size={18} />}
+            </button>
+          </div>
+
+          {/* 🍔 CUSTOM TOGGLER */}
+          <button 
+            className={`navbar-toggler border-0 shadow-none p-2 ms-1 ${menuOpen ? 'active' : ''}`} 
             type="button" 
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
           >
-            <span className="navbar-toggler-icon"></span>
+            <div className="toggler-icon-custom">
+               <div className="burger-bars"><span></span><span></span><span></span></div>
+            </div>
           </button>
 
           <div className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`} id="navbarContent">
-            <ul className="navbar-nav ms-auto mb-2 mb-xl-0 align-items-start align-items-xl-center">
+            <ul className="navbar-nav ms-auto mb-2 mb-xl-0">
               {navLinks.map((link, idx) => {
                 const isExactActive = link.path === '/' ? location.pathname === '/' : location.pathname.startsWith(link.path);
                 return (
                   <motion.li 
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.05 }}
-                    className="nav-item mx-1" 
+                    className="nav-item mx-xl-1" 
                     key={link.name}
                   >
                     <Link 
@@ -176,10 +205,8 @@ const Navbar = ({ theme, toggleTheme }) => {
                       onClick={() => setMenuOpen(false)}
                       style={{ 
                         fontSize: '0.95rem', 
-                        fontWeight: '500',
+                        fontWeight: '600',
                         color: isExactActive ? '#00d2ff' : 'inherit',
-                        borderBottom: isExactActive ? '3px solid #00d2ff' : '3px solid transparent',
-                        paddingBottom: '0.2rem'
                       }}
                     >
                       {link.name}
@@ -189,24 +216,24 @@ const Navbar = ({ theme, toggleTheme }) => {
               })}
             </ul>
 
-            <div className="d-flex align-items-start align-items-xl-center justify-content-start justify-content-xl-center column-gap-3 mt-3 mt-xl-0 ps-xl-3">
-              <motion.button whileHover={{ scale: 1.1, color: '#00d2ff' }} onClick={() => setIsSearching(true)} className="btn btn-link nav-icon-btn p-0 text-secondary" title="Search">
+            {/* 🛠️ DESKTOP ACTION TOOLS */}
+            <div className="d-none d-xl-flex align-items-center gap-3 ps-3 border-start border-secondary border-opacity-25 ms-3">
+              <motion.button whileHover={{ scale: 1.1, color: '#00d2ff' }} onClick={() => setIsSearching(true)} className="btn btn-link p-0 text-secondary" title="Search">
                 <FaSearch size={18} />
               </motion.button>
               
-              <motion.button whileHover={{ scale: 1.1 }} className="btn btn-link nav-icon-btn p-0 text-secondary" title="Notifications">
+              <motion.button whileHover={{ scale: 1.1 }} className="btn btn-link p-0 text-secondary" title="Notifications">
                 <FaRegBell size={20} />
               </motion.button>
 
-              <motion.button whileHover={{ scale: 1.1, rotate: 180 }} onClick={toggleTheme} className="btn btn-link nav-icon-btn p-0 text-secondary" title="Toggle Theme">
+              <motion.button whileHover={{ scale: 1.1, rotate: 180 }} onClick={toggleTheme} className="btn btn-link p-0 text-secondary" title="Toggle Theme">
                 {theme === 'dark' ? <FaSun size={20} /> : <FaMoon size={20} />}
               </motion.button>
 
               <motion.button 
                 whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
                 className="btn btn-outline-info rounded-pill px-3 py-1 fw-bold shadow-sm d-flex align-items-center gap-2" 
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '0.8rem' }}
               >
                 <FaQuestionCircle /> Help
               </motion.button>
@@ -215,10 +242,20 @@ const Navbar = ({ theme, toggleTheme }) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="btn btn-primary rounded-pill px-3 py-1 fw-bold shadow-sm d-flex align-items-center gap-2" 
-                style={{ fontSize: '0.85rem', backgroundColor: '#3a7bd5', borderColor: '#3a7bd5' }}
+                style={{ fontSize: '0.8rem', backgroundColor: '#3a7bd5', border: 'none' }}
               >
-                <FaUserPlus /> Registration
+                <FaUserPlus /> Join Us
               </motion.button>
+            </div>
+
+            {/* 🛠️ MOBILE ONLY BUTTONS */}
+            <div className="btn-group-mobile d-xl-none">
+              <button className="btn btn-outline-info rounded-pill d-flex align-items-center gap-2 py-3">
+                <FaQuestionCircle /> Support Center
+              </button>
+              <button className="btn btn-primary rounded-pill d-flex align-items-center gap-2 py-3" style={{ backgroundColor: '#3a7bd5' }}>
+                <FaUserPlus /> Registration Portal
+              </button>
             </div>
           </div>
         </div>

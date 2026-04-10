@@ -13,7 +13,7 @@ const Footer = () => {
           <div className="col-md-4">
             <div className="d-flex align-items-center mb-3">
               <img
-                src="https://res.cloudinary.com/dstfxfxje/image/upload/v1766490115/office_logo-Photoroom_tzjoei.png"
+                src={logoImg}
                 className="me-3 h-9 sm:h-10 lg:h-12 w-auto bg-white rounded-circle shadow p-1"
                 alt="CRCCF Logo"
                 style={{ height: '3rem', width: 'auto', objectFit: 'contain' }}

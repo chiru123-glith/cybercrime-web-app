@@ -57,7 +57,7 @@ const Services = () => {
                   transition: 'all 0.3s ease'
                 }}
               >
-                <div className="d-flex align-items-start gap-4">
+                <div className="d-flex align-items-start gap-4 service-item-row">
                   <div className="mt-1 glow-icon" style={{ color: '#00d2ff', fontSize: '26px' }}>
                     {service.icon}
                   </div>

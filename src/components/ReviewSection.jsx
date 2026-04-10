@@ -26,7 +26,7 @@ const ReviewSection = () => {
   };
 
   return (
-    <section className="py-5" style={{ backgroundColor: 'var(--cyber-bg)', position: 'relative' }}>
+    <section className="py-5 ReviewSection" style={{ backgroundColor: 'var(--cyber-bg)', position: 'relative' }}>
       <div className="container py-5">
         
         <div className="d-flex flex-column flex-md-row align-items-center justify-content-between mb-5 gap-4">

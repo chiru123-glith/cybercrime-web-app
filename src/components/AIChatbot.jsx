@@ -83,7 +83,7 @@ const AIChatbot = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(true)}
-        className="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center floating"
+        className="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center floating floating-bot-btn"
         style={{ 
           position: 'fixed', 
           bottom: '30px', 
@@ -107,7 +107,7 @@ const AIChatbot = () => {
             initial={{ opacity: 0, scale: 0.8, y: 100 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 100 }}
-            className="position-fixed"
+            className="position-fixed chatbot-window"
             style={{ 
               bottom: '110px', 
               right: '30px', 
